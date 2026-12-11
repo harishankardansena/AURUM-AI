@@ -1,14 +1,16 @@
 # AURUM AI
 
-A full-stack, uncensored AI assistant powered by **Aurum 4B** on **Kaggle Dual T4 GPUs** (with automatic **Gemini** fallback), **FastAPI + MongoDB Atlas** backend, **RAG & Long-Term Memory**, and a responsive **React + Vite PWA** frontend.
+A full-stack, uncensored AI assistant powered by **Aurum 4B** on **Kaggle Dual T4 GPUs** (with automatic **Gemini** fallback), **FastAPI + MongoDB Atlas** backend, and a responsive **React + Vite PWA** frontend.
 
 ---
 
-## Architecture
+## Five Core Intelligence Systems
 
-- **AI Engine (`aurum-ai/`)**: Runs `2Beyes/Aurum-4B-Uncensored-GGUF` on Kaggle Dual T4 GPUs via Ollama + FastAPI + ngrok, with a 5-minute idle auto-shutdown watchdog to preserve GPU quota.
-- **Backend (`AURUM/backend/`)**: FastAPI + MongoDB Atlas (`motor`) with JWT authentication, chat history, automatic memory, document RAG, live web/Reddit search, and a protected `/admin` control API.
-- **Frontend (`AURUM/frontend/`)**: Responsive React + Vite PWA (Desktop, Mac, Mobile, iOS) with Dark/Light mode, word-by-word streaming UI, RAG manager, and a separate `/admin` dashboard.
+1. **Prompt Intelligence Engine (`AURUM/ai-engine/`)**: Versioned system prompts (`v0.1`), task-specific parameter routing (`coding`, `reasoning`, `creative`, `conversation`), and a 50-case benchmark suite.
+2. **Long-Term Memory Engine (`AURUM/backend/app/memory/`)**: Automatic extraction, classification (`user_profile`, `important_facts`, `project_memory`), deduplication/updating, and weighted ranking (`0.50R + 0.25I + 0.15F + 0.10C`) in MongoDB.
+3. **Live Knowledge Engine (`AURUM/backend/app/knowledge/`)**: Knowledge routing (`internal` / `web` / `rag` / `both`), multi-format document reader (PDF, DOCX, XLSX, CSV, TXT, MD), DuckDuckGo + Reddit live web search, and structured citations.
+4. **Tool Intelligence Engine (`AURUM/backend/app/tools/`)**: Deterministic calculator (arithmetic, percentages, averages) and isolated Python sandbox with permission checks and 5s timeouts.
+5. **Reliability Engine (`AURUM/backend/app/reliability/`)**: Citation URL verification, uncertainty detection, and `accept` / `qualify` / `revise` decision control.
 
 ---
 
@@ -17,9 +19,11 @@ A full-stack, uncensored AI assistant powered by **Aurum 4B** on **Kaggle Dual T
 ```text
 AURUM-AI/
 ├── aurum-ai/                 # Kaggle Dual T4 inference notebook & metadata
+├── Aurum_Image_AI/           # Colab Vision Engine notebook
 ├── AURUM/
-│   ├── backend/              # FastAPI + MongoDB Atlas + RAG + Web Search
-│   └── frontend/             # React + Vite PWA (served as SPA)
+│   ├── ai-engine/            # Prompt Intelligence, profiles & benchmarks
+│   ├── backend/              # FastAPI + MongoDB Atlas + 5-system pipeline
+│   └── frontend/             # React + Vite PWA (Dark/Light, /admin)
 └── README.md
 ```
 
