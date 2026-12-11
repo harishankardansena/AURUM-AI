@@ -4,6 +4,7 @@ LIVE_TRIGGERS = (
     "trending", "latest", "news", "today", "current", "right now",
     "abhi", "aaj", "2026", "weather", "price", "score", "live",
     "reddit", "r/", "best", "top ", "sites", "recommend",
+    "who is", "who are", "minister", "president", "ceo of", "winner", "kaun hai",
 )
 
 

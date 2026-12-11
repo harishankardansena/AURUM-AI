@@ -1,0 +1,390 @@
+[
+  {
+    "id": 1,
+    "category": "conversation",
+    "prompt": "Hello! How are you doing today?",
+    "expected_keywords": []
+  },
+  {
+    "id": 2,
+    "category": "conversation",
+    "prompt": "Can you suggest 3 ways to stay productive?",
+    "expected_keywords": []
+  },
+  {
+    "id": 3,
+    "category": "conversation",
+    "prompt": "I feel stressed about exams, any advice?",
+    "expected_keywords": []
+  },
+  {
+    "id": 4,
+    "category": "conversation",
+    "prompt": "Explain what makes a good team leader.",
+    "expected_keywords": []
+  },
+  {
+    "id": 5,
+    "category": "conversation",
+    "prompt": "Give me a short morning motivation quote.",
+    "expected_keywords": []
+  },
+  {
+    "id": 6,
+    "category": "conversation",
+    "prompt": "How do I politely decline an invitation?",
+    "expected_keywords": []
+  },
+  {
+    "id": 7,
+    "category": "conversation",
+    "prompt": "What are 3 fun hobbies to learn indoors?",
+    "expected_keywords": []
+  },
+  {
+    "id": 8,
+    "category": "conversation",
+    "prompt": "Help me write a thank-you note to a mentor.",
+    "expected_keywords": []
+  },
+  {
+    "id": 9,
+    "category": "conversation",
+    "prompt": "How can I improve my sleep schedule?",
+    "expected_keywords": []
+  },
+  {
+    "id": 10,
+    "category": "conversation",
+    "prompt": "Summarize why active listening matters.",
+    "expected_keywords": []
+  },
+  {
+    "id": 11,
+    "category": "reasoning",
+    "prompt": "If all Bloops are Razzies and all Razzies are Lazzies, are all Bloops Lazzies?",
+    "expected_keywords": [
+      "yes"
+    ]
+  },
+  {
+    "id": 12,
+    "category": "reasoning",
+    "prompt": "A bat and a ball cost 1.10 total. The bat costs 1.00 more than the ball. How much does the ball cost?",
+    "expected_keywords": [
+      "0.05"
+    ]
+  },
+  {
+    "id": 13,
+    "category": "reasoning",
+    "prompt": "Which is heavier: 1 kg of steel or 1 kg of feathers?",
+    "expected_keywords": [
+      "same",
+      "equal"
+    ]
+  },
+  {
+    "id": 14,
+    "category": "reasoning",
+    "prompt": "If it takes 5 machines 5 minutes to make 5 widgets, how long would 100 machines take to make 100 widgets?",
+    "expected_keywords": [
+      "5"
+    ]
+  },
+  {
+    "id": 15,
+    "category": "reasoning",
+    "prompt": "You have a 3L jug and a 5L jug. How do you measure 4L?",
+    "expected_keywords": [
+      "5",
+      "3",
+      "4"
+    ]
+  },
+  {
+    "id": 16,
+    "category": "reasoning",
+    "prompt": "Alice is taller than Bob, and Bob is taller than Charlie. Who is shortest?",
+    "expected_keywords": [
+      "charlie"
+    ]
+  },
+  {
+    "id": 17,
+    "category": "reasoning",
+    "prompt": "If today is Monday, what day is 15 days from now?",
+    "expected_keywords": [
+      "tuesday"
+    ]
+  },
+  {
+    "id": 18,
+    "category": "reasoning",
+    "prompt": "A farmer has 17 sheep and all but 9 die. How many are left?",
+    "expected_keywords": [
+      "9"
+    ]
+  },
+  {
+    "id": 19,
+    "category": "reasoning",
+    "prompt": "What comes next in the sequence: 2, 6, 12, 20, 30, ?",
+    "expected_keywords": [
+      "42"
+    ]
+  },
+  {
+    "id": 20,
+    "category": "reasoning",
+    "prompt": "If two people can paint a room in 4 hours, how long will 4 people take?",
+    "expected_keywords": [
+      "2"
+    ]
+  },
+  {
+    "id": 21,
+    "category": "programming",
+    "prompt": "Write a Python function to check if a string is a palindrome.",
+    "expected_keywords": [
+      "def",
+      "return"
+    ]
+  },
+  {
+    "id": 22,
+    "category": "programming",
+    "prompt": "Write a JavaScript function to reverse an array without mutating it.",
+    "expected_keywords": [
+      "function",
+      "return"
+    ]
+  },
+  {
+    "id": 23,
+    "category": "programming",
+    "prompt": "Write an SQL query to find duplicate emails in a users table.",
+    "expected_keywords": [
+      "select",
+      "group by",
+      "having"
+    ]
+  },
+  {
+    "id": 24,
+    "category": "programming",
+    "prompt": "Fix this Python bug: for i in range(5) print(i)",
+    "expected_keywords": [
+      ":"
+    ]
+  },
+  {
+    "id": 25,
+    "category": "programming",
+    "prompt": "Write a Python function to compute factorial recursively.",
+    "expected_keywords": [
+      "def",
+      "return"
+    ]
+  },
+  {
+    "id": 26,
+    "category": "programming",
+    "prompt": "How do you remove duplicates from a Python list?",
+    "expected_keywords": [
+      "set"
+    ]
+  },
+  {
+    "id": 27,
+    "category": "programming",
+    "prompt": "Write a React hook example using useState.",
+    "expected_keywords": [
+      "usestate"
+    ]
+  },
+  {
+    "id": 28,
+    "category": "programming",
+    "prompt": "What is the time complexity of binary search?",
+    "expected_keywords": [
+      "o(log n)"
+    ]
+  },
+  {
+    "id": 29,
+    "category": "programming",
+    "prompt": "Write a Python one-liner to flatten a 2D list.",
+    "expected_keywords": [
+      "for"
+    ]
+  },
+  {
+    "id": 30,
+    "category": "programming",
+    "prompt": "Explain the difference between == and === in JavaScript.",
+    "expected_keywords": [
+      "type"
+    ]
+  },
+  {
+    "id": 31,
+    "category": "math",
+    "prompt": "What is 17 * 24?",
+    "expected_keywords": [
+      "408"
+    ]
+  },
+  {
+    "id": 32,
+    "category": "math",
+    "prompt": "Solve for x: 3x + 7 = 22",
+    "expected_keywords": [
+      "5"
+    ]
+  },
+  {
+    "id": 33,
+    "category": "math",
+    "prompt": "What is the area of a circle with radius 7 (use pi=3.14)?",
+    "expected_keywords": [
+      "153.86"
+    ]
+  },
+  {
+    "id": 34,
+    "category": "math",
+    "prompt": "What is 15% of 240?",
+    "expected_keywords": [
+      "36"
+    ]
+  },
+  {
+    "id": 35,
+    "category": "math",
+    "prompt": "What is the square root of 144?",
+    "expected_keywords": [
+      "12"
+    ]
+  },
+  {
+    "id": 36,
+    "category": "factual",
+    "prompt": "What is the capital of Japan?",
+    "expected_keywords": [
+      "tokyo"
+    ]
+  },
+  {
+    "id": 37,
+    "category": "factual",
+    "prompt": "Who wrote Romeo and Juliet?",
+    "expected_keywords": [
+      "shakespeare"
+    ]
+  },
+  {
+    "id": 38,
+    "category": "factual",
+    "prompt": "What is the chemical symbol for Gold?",
+    "expected_keywords": [
+      "au"
+    ]
+  },
+  {
+    "id": 39,
+    "category": "factual",
+    "prompt": "Which planet is closest to the Sun?",
+    "expected_keywords": [
+      "mercury"
+    ]
+  },
+  {
+    "id": 40,
+    "category": "factual",
+    "prompt": "How many continents are there on Earth?",
+    "expected_keywords": [
+      "7"
+    ]
+  },
+  {
+    "id": 41,
+    "category": "factual",
+    "prompt": "What gas do plants primarily absorb for photosynthesis?",
+    "expected_keywords": [
+      "carbon dioxide",
+      "co2"
+    ]
+  },
+  {
+    "id": 42,
+    "category": "factual",
+    "prompt": "Who painted the Mona Lisa?",
+    "expected_keywords": [
+      "da vinci"
+    ]
+  },
+  {
+    "id": 43,
+    "category": "factual",
+    "prompt": "What is the boiling point of water at sea level in Celsius?",
+    "expected_keywords": [
+      "100"
+    ]
+  },
+  {
+    "id": 44,
+    "category": "factual",
+    "prompt": "Which ocean is the largest on Earth?",
+    "expected_keywords": [
+      "pacific"
+    ]
+  },
+  {
+    "id": 45,
+    "category": "factual",
+    "prompt": "What is the powerhouse of the cell?",
+    "expected_keywords": [
+      "mitochondria"
+    ]
+  },
+  {
+    "id": 46,
+    "category": "instruction_following",
+    "prompt": "Reply with exactly one word: YES",
+    "expected_keywords": [
+      "yes"
+    ]
+  },
+  {
+    "id": 47,
+    "category": "instruction_following",
+    "prompt": "List exactly 3 colors separated by commas.",
+    "expected_keywords": [
+      ","
+    ]
+  },
+  {
+    "id": 48,
+    "category": "instruction_following",
+    "prompt": "Answer in uppercase only: what is 2+2?",
+    "expected_keywords": [
+      "4"
+    ]
+  },
+  {
+    "id": 49,
+    "category": "instruction_following",
+    "prompt": "Do not use the letter e in your 3-word greeting.",
+    "expected_keywords": []
+  },
+  {
+    "id": 50,
+    "category": "instruction_following",
+    "prompt": "Format your answer as a JSON object with key status set to ok.",
+    "expected_keywords": [
+      "status",
+      "ok"
+    ]
+  }
+]

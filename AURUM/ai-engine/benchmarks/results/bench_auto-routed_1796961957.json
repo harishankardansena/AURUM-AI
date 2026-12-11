@@ -1,0 +1,43 @@
+{
+  "profile": "auto-routed",
+  "total_cases": 5,
+  "avg_keyword_score": 1.0,
+  "avg_latency_s": 67.794,
+  "results": [
+    {
+      "id": 1,
+      "category": "conversation",
+      "keyword_score": 1.0,
+      "latency_s": 12.554,
+      "chars": 65
+    },
+    {
+      "id": 2,
+      "category": "conversation",
+      "keyword_score": 1.0,
+      "latency_s": 72.236,
+      "chars": 782
+    },
+    {
+      "id": 3,
+      "category": "conversation",
+      "keyword_score": 1.0,
+      "latency_s": 120.691,
+      "chars": 118
+    },
+    {
+      "id": 4,
+      "category": "conversation",
+      "keyword_score": 1.0,
+      "latency_s": 120.529,
+      "chars": 118
+    },
+    {
+      "id": 5,
+      "category": "conversation",
+      "keyword_score": 1.0,
+      "latency_s": 12.96,
+      "chars": 68
+    }
+  ]
+}

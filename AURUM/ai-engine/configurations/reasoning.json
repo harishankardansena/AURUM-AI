@@ -1,0 +1,9 @@
+{
+  "name": "reasoning",
+  "temperature": 0.3,
+  "top_p": 0.8,
+  "top_k": 20,
+  "repeat_penalty": 1.05,
+  "context_window": 8192,
+  "max_tokens": 2048
+}

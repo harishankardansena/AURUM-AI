@@ -1,13 +1,52 @@
 import React, { useEffect, useRef, useState } from "react";
-import { BookOpen, LogOut, Menu, MessageSquare, Plus, Send, Settings, Trash2 } from "lucide-react";
+import { BookOpen, LogOut, Menu, MessageSquare, Paperclip, Plus, Send, Settings, Trash2 } from "lucide-react";
 import { api } from "./services/api";
 import AdminPage from "./pages/AdminPage";
 
+function BlurImage({ src, alt }) {
+  const [loaded, setLoaded] = useState(false);
+  const resolvedSrc =
+    src.startsWith("/generated_images") && window.location.port !== "8000"
+      ? `http://localhost:8000${src}`
+      : src;
+  return (
+    <div
+      style={{
+        margin: "8px 0",
+        borderRadius: "10px",
+        overflow: "hidden",
+        width: "320px",
+        maxWidth: "100%",
+        minHeight: loaded ? "auto" : "240px",
+        background: "rgba(255,255,255,0.04)",
+      }}
+    >
+      <img
+        src={resolvedSrc}
+        alt={alt}
+        onLoad={() => setLoaded(true)}
+        style={{
+          width: "100%",
+          display: "block",
+          borderRadius: "10px",
+          filter: loaded ? "blur(0px)" : "blur(16px)",
+          transform: loaded ? "scale(1)" : "scale(1.04)",
+          transition: "filter 0.55s ease, transform 0.55s ease",
+        }}
+      />
+    </div>
+  );
+}
+
 function renderMessageContent(text) {
   if (!text) return null;
-  const tokenRegex = /(\[[^\]]+\]\(https?:\/\/[^\s)]+\)|https?:\/\/[^\s)]+|\*\*[^*]+\*\*)/g;
+  const tokenRegex = /(!\[[^\]]*\]\([^)]+\)|\[[^\]]+\]\(https?:\/\/[^\s)]+\)|https?:\/\/[^\s)]+|\*\*[^*]+\*\*)/g;
   const parts = text.split(tokenRegex);
   return parts.map((part, idx) => {
+    const mdImg = part.match(/^!\[([^\]]*)\]\(([^)]+)\)$/);
+    if (mdImg) {
+      return <BlurImage key={idx} src={mdImg[2]} alt={mdImg[1] || "Generated Image"} />;
+    }
     const mdLink = part.match(/^\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)$/);
     if (mdLink) {
       return (
@@ -51,6 +90,7 @@ export default function App() {
   const [location, setLocation] = useState(null);
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [theme, setTheme] = useState(() => localStorage.getItem("aurum_theme") || "dark");
+  const [webSearch, setWebSearch] = useState(false);
   const inputRef = useRef(null);
 
   useEffect(() => {
@@ -162,7 +202,7 @@ export default function App() {
     setMessages((m) => [...m, { role: "user", content: text }]);
     setSending(true);
     try {
-      const res = await api.sendMessage(text, activeConvId, location);
+      const res = await api.sendMessage(text, activeConvId, location, webSearch);
       if (!activeConvId) {
         setActiveConvId(res.conversation_id);
         loadConversations();
@@ -289,6 +329,25 @@ export default function App() {
             )}
           </div>
           <form className="composer" onSubmit={handleSend}>
+            <label className="btn-ghost" title="Upload PDF, DOC, MD, or Image" style={{ cursor: "pointer", display: "flex", alignItems: "center", padding: "0 10px" }}>
+              <Paperclip size={16} />
+              <input
+                type="file"
+                hidden
+                accept=".pdf,.doc,.docx,.md,.markdown,.txt,.json,.csv,.png,.jpg,.jpeg,.webp,.bmp"
+                onChange={async (e) => {
+                  const f = e.target.files?.[0];
+                  if (!f) return;
+                  try {
+                    await api.uploadDocument(f);
+                    setMessages((m) => [...m, { role: "assistant", content: `Uploaded **${f.name}** to knowledge base (RAG).` }]);
+                  } catch (err) {
+                    setMessages((m) => [...m, { role: "assistant", content: `Upload failed: ${err.message}` }]);
+                  }
+                  e.target.value = "";
+                }}
+              />
+            </label>
             <input ref={inputRef} autoFocus placeholder="Message Aurum..." value={input} onChange={(e) => setInput(e.target.value)} />
             <button className="btn-primary" type="submit" disabled={sending}><Send size={16} /></button>
           </form>

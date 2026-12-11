@@ -1,0 +1,6 @@
+{
+  "python.analysis.extraPaths": [
+    "AURUM/backend",
+    "AURUM/ai-engine"
+  ]
+}

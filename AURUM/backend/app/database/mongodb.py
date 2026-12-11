@@ -11,6 +11,19 @@ async def connect_to_mongo() -> None:
     db = client[settings.MONGODB_DB]
     await db.users.create_index("email", unique=True)
     await db.conversations.create_index([("user_id", 1), ("updated_at", -1)])
+    await db.user_memories.create_index([("user_id", 1), ("active", 1), ("importance", -1)])
+    await db.projects.create_index([("user_id", 1), ("project_id", 1)])
+    # Auto-delete non-important RAG documents & chunks after 24 hours (86400s)
+    await db.knowledge_documents.create_index(
+        "created_at",
+        expireAfterSeconds=86400,
+        partialFilterExpression={"important": False},
+    )
+    await db.knowledge_chunks.create_index(
+        "created_at",
+        expireAfterSeconds=86400,
+        partialFilterExpression={"important": False},
+    )
 
 
 async def close_mongo_connection() -> None:

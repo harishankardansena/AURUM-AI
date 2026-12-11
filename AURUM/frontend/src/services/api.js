@@ -23,8 +23,8 @@ export const api = {
   login: (body) => request("/auth/login", { method: "POST", body: JSON.stringify(body) }),
   me: () => request("/auth/me"),
 
-  sendMessage: (message, conversation_id, location) =>
-    request("/chat/send", { method: "POST", body: JSON.stringify({ message, conversation_id, location }) }),
+  sendMessage: (message, conversation_id, location, web_search = false) =>
+    request("/chat/send", { method: "POST", body: JSON.stringify({ message, conversation_id, location, web_search }) }),
   listConversations: () => request("/chat/conversations"),
   getConversation: (id) => request(`/chat/conversations/${id}`),
   deleteConversation: (id) => request(`/chat/conversations/${id}`, { method: "DELETE" }),

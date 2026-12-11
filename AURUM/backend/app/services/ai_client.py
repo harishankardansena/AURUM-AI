@@ -4,7 +4,7 @@ import httpx
 from app.config import settings
 
 NGROK_HEADERS = {"ngrok-skip-browser-warning": "true"}
-_http_client = httpx.AsyncClient(timeout=120.0, headers=NGROK_HEADERS)
+_http_client = httpx.AsyncClient(timeout=httpx.Timeout(35.0, connect=4.0), headers=NGROK_HEADERS)
 
 
 def _clean_reply(text: str) -> str:

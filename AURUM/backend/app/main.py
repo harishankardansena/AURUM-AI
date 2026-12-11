@@ -6,7 +6,7 @@ from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 
 from app.database.mongodb import close_mongo_connection, connect_to_mongo
-from app.routes import admin, auth, chat, knowledge, settings
+from app.routes import admin, auth, chat, knowledge, settings, vision
 
 
 @asynccontextmanager
@@ -31,6 +31,11 @@ app.include_router(auth.router)
 app.include_router(chat.router)
 app.include_router(knowledge.router)
 app.include_router(settings.router)
+app.include_router(vision.router)
+
+GENERATED_IMAGES_DIR = Path(__file__).resolve().parents[1] / "generated_images"
+GENERATED_IMAGES_DIR.mkdir(parents=True, exist_ok=True)
+app.mount("/generated_images", StaticFiles(directory=str(GENERATED_IMAGES_DIR)), name="generated_images")
 
 
 @app.get("/health")
