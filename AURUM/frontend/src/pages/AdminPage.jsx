@@ -38,7 +38,7 @@ export default function AdminPage() {
     return (
       <div className="auth-wrap">
         <form className="auth-card" onSubmit={handleLogin}>
-          <div className="brand">AURUM ADMIN</div>
+          <div className="brand">NEXORA ADMIN</div>
           <p style={{ color: "var(--muted)", fontSize: 13 }}>Admin access only</p>
           <input type="email" placeholder="Admin Email" value={email} onChange={(e) => setEmail(e.target.value)} required />
           <input type="password" placeholder="Admin Password" value={password} onChange={(e) => setPassword(e.target.value)} required />
@@ -53,7 +53,7 @@ export default function AdminPage() {
     <div className="auth-wrap">
       <div className="card" style={{ width: "100%", maxWidth: 460 }}>
         <div className="row">
-          <span className="brand" style={{ fontSize: 20 }}>AURUM ADMIN</span>
+          <span className="brand" style={{ fontSize: 20 }}>NEXORA ADMIN</span>
           <button className="btn-ghost" onClick={() => { localStorage.removeItem("aurum_admin_token"); setAuthed(false); }}>Logout</button>
         </div>
         <div className="row">

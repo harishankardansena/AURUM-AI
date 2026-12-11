@@ -13,6 +13,6 @@
   <rect width="512" height="512" rx="120" fill="url(#bgGrad)"/>
   <circle cx="256" cy="256" r="188" fill="none" stroke="url(#goldGrad)" stroke-width="6" opacity="0.25"/>
   <circle cx="256" cy="256" r="154" fill="none" stroke="url(#goldGrad)" stroke-width="3" stroke-dasharray="16 12" opacity="0.45"/>
-  <path d="M256 112L144 388h48l26-66h76l26 66h48L256 112zm-22 168l22-58 22 58h-44z" fill="url(#goldGrad)"/>
+  <path d="M164 376V136h48l88 144V136h48v240h-48l-88-144v144h-48z" fill="url(#goldGrad)"/>
   <path d="M368 124l8 20 20 8-20 8-8 20-8-20-20-8 20-8z" fill="#fde047"/>
 </svg>

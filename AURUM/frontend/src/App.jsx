@@ -244,9 +244,9 @@ export default function App() {
     return (
       <div className="auth-wrap">
         <form className="auth-card" onSubmit={handleAuth}>
-          <div className="brand">AURUM AI</div>
+          <div className="brand">NEXORA AI</div>
           <p style={{ color: "var(--muted)", fontSize: 13 }}>
-            {authMode === "login" ? "Sign in to your workspace" : "Create your Aurum account"}
+            {authMode === "login" ? "Sign in to your workspace" : "Create your Nexora account"}
           </p>
           {authMode === "register" && (
             <input placeholder="Name" value={authForm.name} onChange={(e) => setAuthForm({ ...authForm, name: e.target.value })} required />
@@ -267,7 +267,7 @@ export default function App() {
     <div className="layout">
       <div className="mobile-bar">
         <button className="btn-ghost" onClick={() => setSidebarOpen(true)}><Menu size={18} /></button>
-        <span className="brand" style={{ fontSize: 16 }}>AURUM</span>
+        <span className="brand" style={{ fontSize: 16 }}>NEXORA</span>
         <div className="status-pill">
           <span className={`dot ${aiOnline ? "ok" : "off"}`} />
           {aiOnline ? "Online" : "Offline"}
@@ -276,7 +276,7 @@ export default function App() {
       {sidebarOpen && <div className="sidebar-backdrop" onClick={() => setSidebarOpen(false)} />}
       <aside className={`sidebar ${sidebarOpen ? "open" : ""}`}>
         <div className="sidebar-header">
-          <span className="brand" style={{ fontSize: 18 }}>AURUM</span>
+          <span className="brand" style={{ fontSize: 18 }}>NEXORA</span>
           <div className="status-pill">
             <span className={`dot ${aiOnline ? "ok" : "off"}`} />
             {aiOnline ? "AI Online" : "AI Offline"}
@@ -315,7 +315,7 @@ export default function App() {
           <div className="messages">
             {messages.length === 0 && (
               <div style={{ margin: "auto", color: "var(--muted)", textAlign: "center" }}>
-                <div className="brand" style={{ fontSize: 28, marginBottom: 8 }}>AURUM AI</div>
+                <div className="brand" style={{ fontSize: 28, marginBottom: 8 }}>NEXORA AI</div>
                 <p>Ask anything</p>
               </div>
             )}
@@ -348,7 +348,7 @@ export default function App() {
                 }}
               />
             </label>
-            <input ref={inputRef} autoFocus placeholder="Message Aurum..." value={input} onChange={(e) => setInput(e.target.value)} />
+            <input ref={inputRef} autoFocus placeholder="Message Nexora..." value={input} onChange={(e) => setInput(e.target.value)} />
             <button className="btn-primary" type="submit" disabled={sending}><Send size={16} /></button>
           </form>
         </main>
